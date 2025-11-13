@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resultados para {{ query }}</title>
+</head>
+<body>
+    <h1>Resultados para "{{ query }}"</h1>
+    <ul>
+        {% for food in foods %}
+        <li>
+            <strong>{{ food.description }}</strong> ({{ food.brand }})<br>
+            Calorías: {{ food.calories }} kcal<br>
+            Proteína: {{ food.protein }} g<br>
+            Carbohidratos: {{ food.carbs }} g<br>
+            Grasas: {{ food.fat }} g<br>
+        </li>
+        <hr>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('index') }}">🔙 Nueva búsqueda</a>
+</body>
+</html>

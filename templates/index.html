@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buscador de alimentos USDA</title>
+</head>
+<body>
+    <h1>Buscar información nutricional</h1>
+    <form action="{{ url_for('search_food') }}" method="post">
+        <input type="text" name="food_name" placeholder="Ejemplo: apple" />
+        <button type="submit">Buscar</button>
+    </form>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul>
+                {% for category, msg in messages %}
+                    <li>{{ msg }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+</body>
+</html>
