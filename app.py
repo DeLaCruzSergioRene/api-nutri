@@ -5,7 +5,7 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = "nutricion_heroica_2025"
 
 USDA_API_URL = "https://api.nal.usda.gov/fdc/v1/foods/search"
-USDA_API_KEY = "zbusy8k0pHFXcAyhFZG4PxmVtmMWUHeZbzkgloPj"  
+USDA_API_KEY = "rfTd35c18oR2TY0uJOMRZpk6kPH9TsHy8Id90E3k"  
 
 @app.route("/")
 def index():

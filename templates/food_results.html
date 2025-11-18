@@ -1,23 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Resultados para {{ query }}</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados para "{{ query }}"</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
-    <h1>Resultados para "{{ query }}"</h1>
-    <ul>
-        {% for food in foods %}
-        <li>
-            <strong>{{ food.description }}</strong> ({{ food.brand }})<br>
-            Calorías: {{ food.calories }} kcal<br>
-            Proteína: {{ food.protein }} g<br>
-            Carbohidratos: {{ food.carbs }} g<br>
-            Grasas: {{ food.fat }} g<br>
-        </li>
-        <hr>
-        {% endfor %}
-    </ul>
 
-    <a href="{{ url_for('index') }}">🔙 Nueva búsqueda</a>
+    <div class="container my-5">
+        <h1 class="text-center mb-4">Resultados para "{{ query }}"</h1>
+        
+        {% if foods %}
+            <div class="row">
+                {% for food in foods %}
+                    <div class="col-md-4">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                            <h5 class="card-title">{{ food.description }}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">{{ food.brand }}</h6>
+                            <ul class="list-unstyled">
+                                <li><strong>Calorías:</strong> {{ food.calories }} kcal</li>
+                                <li><strong>Proteína:</strong> {{ food.protein }} g</li>
+                                <li><strong>Carbohidratos:</strong> {{ food.carbs }} g</li>
+                                <li><strong>Grasas:</strong> {{ food.fat }} g</li>
+                            </ul>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-warning text-center" role="alert">
+                No se encontraron resultados para "{{ query }}".
+            </div>
+        {% endif %}
+
+        <div class="text-center mt-4">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Nueva búsqueda</a>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
 </body>
 </html>
